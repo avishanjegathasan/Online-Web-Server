@@ -1,4 +1,4 @@
-I attest to being the sole author of this submitted work and any code borrowed from other sources has been identified by comments placed in my submitted code. Avishan Jegathasan 101332838
+Avishan Jegathasan
 
 INSTALL INSTRUCTIONS: open command line terminal on the "code" folder: npm install
 
