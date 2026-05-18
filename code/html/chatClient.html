@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /*
+    Avishan Jegathasan
+    101332838
+
+      Thanks Cuneyt Celebican (2406 fall 2017) for the @media style sheet
+    */
+
+    @media (max-width: 2500px) { /*increase the max width so full screen the formatting/CSS styling works*/
+      body {
+        font-family: sans-serif;
+        font-size: 1.4em;
+        padding: 15px;
+        margin: 0px;
+      }
+      div#messages>div {
+        background: #e8e8e8;
+        padding: 5px 10px;
+        border-radius: 5px;
+        border-bottom: 1px solid #fafafa;
+      }
+      div#messages>div:first-child {
+        background: #fff;
+        margin-bottom: 20px;
+        padding: 0px;
+      }
+      div#messages>div:last-child {
+        margin-bottom: 20px;
+      }
+      div#messages>div:nth-child(even) {
+        margin-left: 60px;
+      }
+      div#messages>div:nth-child(odd) {
+        margin-right: 60px;
+      }
+      input#msgBox {
+        width: -webkit-calc(100% - 24px);
+        width: -moz-calc(100% - 24px);
+        width: calc(100% - 24px);
+        display: block;
+        padding: 10px;
+      }
+      input#userBox {
+        width: -webkit-calc(100% - 24px);
+        width: -moz-calc(100% - 24px);
+        width: calc(100% - 24px);
+        display: block;
+        padding: 10px;
+      }
+      input[type="button"] {
+        display: block;
+        width: 100%;
+        margin-top: 10px;
+        background: #0a86e6;
+        border: none;
+        border-radius: 5px;
+        color: #fff;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 10px 5px;
+      }
+      input[type="button"]:disabled { 
+        /*referenced from: https://developer.mozilla.org/en-US/docs/Web/CSS/:disabled*/
+        background-color: #ccc; 
+        color: #666; 
+        cursor: not-allowed; /* Show "not-allowed" cursor */
+        opacity: 0.6; /* Make it look faded */
+      }
+      div#messages>div.senderMessage { /*sender CSS styling class*/
+        color: #0a86e6;
+        background: #b2d8f5; /* Light blue for the text bubble rather than gray */
+        padding: 5px 10px;
+        border-radius: 5px;
+        border-bottom: 1px solid #fafafa;
+      }
+      div#messages>div.privateMessage{/*private message CSS styling class*/
+        color:rgb(13, 90, 13);/*Green font*/
+        background: #93f190; /* Light green for the text bubble rather than gray */
+        padding: 5px 10px;
+        border-radius: 5px;
+        border-bottom: 1px solid #fafafa;
+      }
+      div#messages>div.errorMessage{ /*error message CSS styling class, simple white background like the first child*/
+        background: #fff;
+        margin-bottom: 20px;
+        padding: 0px;
+      }
+      h1#title {/*Main title CSS styling*/
+      font-family: sans-serif; 
+      font-size: 1.8em;
+      font-weight: bold;
+      text-align: center;
+      color: #020202; 
+      margin-bottom: 10px;
+    }
+    }
+  </style>
+</head>
+<body>
+  <h1 id ="title">Messages</h1>
+  <br>
+  <div id='messages'></div>
+  <br>
+  <input type='text' placeholder='Send a message' id='msgBox'>
+  <input type='button' id="send_button" value='Send'>
+  <br>
+  <input type='text' placeholder='Enter username' id='userBox'>
+  <input type='button' id="connect_button" value='Connect As'>
+  <input type='button' id="clear_button" value='Clear'>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src='chatClient.js'></script>
+</body>
+</html>
